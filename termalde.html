@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Quiénes Somos — Termalde Group</title>
+  <meta name="description" content="Conoce Termalde Group. Distribuidores especializados en calefacción, fontanería y climatización en País Vasco desde 2003. 5 sedes, flota propia, asesoramiento experto."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--primary:#0c4da2;--primary-dark:#093d82;--primary-light:#e8f0fb;--accent:#e8961c;--dark:#0d1b2e;--gray-800:#1e293b;--gray-600:#475569;--gray-100:#f8fafc;--shadow:0 4px 20px rgba(0,0,0,0.08);--shadow-lg:0 10px 40px rgba(0,0,0,0.15);--radius:12px;--transition:all 0.3s ease}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Outfit',sans-serif;color:var(--gray-800);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}
+    header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+    .logo img{height:48px;object-fit:contain}
+    nav ul{display:flex;gap:4px}
+    nav a{padding:8px 14px;border-radius:8px;font-weight:500;font-size:.88rem;color:var(--gray-800);transition:var(--transition)}
+    nav a:hover,nav a.active{color:var(--primary);background:var(--primary-light)}
+    .header-phone{background:var(--primary);color:white;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.88rem;transition:var(--transition)}
+    .header-phone:hover{background:var(--primary-dark)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--gray-800);margin:5px 0}
+    .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:white;padding:20px 24px;box-shadow:var(--shadow-lg);z-index:999;flex-direction:column;gap:4px}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{padding:12px 16px;border-radius:8px;font-weight:500}
+    .mobile-nav .btn-p{background:var(--primary);color:white;border-radius:50px;margin-top:8px;text-align:center;padding:12px;font-weight:600}
+    .page-hero{padding:140px 24px 80px;background:linear-gradient(135deg,var(--dark) 0%,var(--primary-dark) 100%);color:white;text-align:center}
+    .page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px}
+    .page-hero p{opacity:.85;font-size:1.05rem;max-width:600px;margin:0 auto}
+    section{padding:80px 24px}
+    .container{max-width:1200px;margin:0 auto}
+    .section-tag{display:inline-block;color:var(--primary);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+    .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+    .content-grid:last-child{margin-bottom:0}
+    .content-grid.reverse{direction:rtl}
+    .content-grid.reverse>*{direction:ltr}
+    .content-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+    .content-img img{width:100%;height:420px;object-fit:cover}
+    .content-text h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--gray-800);margin-bottom:20px}
+    .content-text p{color:var(--gray-600);margin-bottom:16px;line-height:1.8}
+    .check-list{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+    .check-item{display:flex;align-items:flex-start;gap:12px;font-size:.95rem;color:var(--gray-600)}
+    .check-item svg{width:20px;height:20px;color:var(--primary);flex-shrink:0;margin-top:3px}
+    .bg-light{background:var(--gray-100)}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+    .stat-card{background:white;border-radius:var(--radius);padding:36px 24px;box-shadow:var(--shadow)}
+    .stat-card .num{font-size:3rem;font-weight:800;color:var(--primary);line-height:1}
+    .stat-card .label{color:var(--gray-600);font-size:.95rem;margin-top:8px}
+    .sedes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px}
+    .sede-card{background:white;border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);border-left:4px solid var(--primary)}
+    .sede-card h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin-bottom:8px}
+    .sede-card p{font-size:.88rem;color:var(--gray-600)}
+    .cta-strip{background:var(--primary);color:white;text-align:center}
+    .cta-strip h2{font-size:2rem;font-weight:700;margin-bottom:16px}
+    .cta-strip p{opacity:.9;margin-bottom:32px}
+    .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;padding:14px 30px;border-radius:50px;font-weight:600;font-size:.95rem;transition:var(--transition);border:none;cursor:pointer;font-family:inherit}
+    .btn-white{background:white;color:var(--primary)}.btn-white:hover{transform:translateY(-2px)}
+    .btn-outline-white{background:transparent;color:white;border:2px solid rgba(255,255,255,.7)}.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+    footer{background:var(--dark);color:rgba(255,255,255,.8);padding:40px 24px 24px}
+    .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:.82rem;opacity:.45;flex-wrap:wrap;gap:10px}
+    @media(max-width:900px){.content-grid{grid-template-columns:1fr}.content-grid.reverse{direction:ltr}}
+    @media(max-width:768px){nav,.header-phone{display:none}.hamburger{display:block}}
+  </style>
+</head>
+<body>
+<header><div class="header-inner">
+  <a href="inicio.html" class="logo"><img src="assets/logo.png" alt="Termalde Group"/></a>
+  <nav><ul>
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="termalde.html" class="active">Termalde</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="marcas.html">Marcas</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul></nav>
+  <a href="tel:944545343" class="header-phone">☎ 944 54 53 43</a>
+  <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="inicio.html">Inicio</a><a href="termalde.html">Termalde</a>
+  <a href="servicios.html">Servicios</a><a href="marcas.html">Marcas</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="tel:944545343" class="btn-p">☎ 944 54 53 43</a>
+</div>
+
+<div class="page-hero">
+  <h1>Termalde Contigo</h1>
+  <p>Especialistas en distribución de calefacción, fontanería y climatización en País Vasco desde 2003.</p>
+</div>
+
+<section><div class="container">
+  <div class="content-grid">
+    <div class="content-img"><img src="assets/hero.jpg" alt="Termalde Group almacén"/></div>
+    <div class="content-text">
+      <span class="section-tag">Nuestra historia</span>
+      <h2>Más de 20 años siendo tu distribuidor de confianza</h2>
+      <p>Termalde Group nació en 2003 con un objetivo claro: ser el distribuidor de referencia para los profesionales de la instalación en el País Vasco. Con el tiempo, hemos crecido hasta contar con 5 sedes estratégicamente ubicadas y más de 6.000 m² de almacén.</p>
+      <p>Nuestra filosofía es simple: estar siempre a tu lado, con el material que necesitas y el asesoramiento técnico para hacer tu trabajo más fácil y rentable.</p>
+      <div class="check-list">
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>Fundada en 2003 en el País Vasco</span></div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>5 sedes: Vitoria, Zamudio, Bilbao y más</span></div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>Equipo técnico especializado y certificado</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bg-light"><div class="container">
+  <div style="text-align:center;margin-bottom:50px">
+    <span class="section-tag">En cifras</span>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--gray-800);margin-top:10px">Termalde en números</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num">+20</div><div class="label">Años de experiencia</div></div>
+    <div class="stat-card"><div class="num">5</div><div class="label">Sedes en País Vasco</div></div>
+    <div class="stat-card"><div class="num">6.000 m²</div><div class="label">De almacén disponible</div></div>
+    <div class="stat-card"><div class="num">6</div><div class="label">Vehículos de reparto propios</div></div>
+  </div>
+
+  <div style="text-align:center;margin-top:70px;margin-bottom:30px">
+    <span class="section-tag">Nuestras sedes</span>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--gray-800);margin-top:10px">Cerca de ti en todo el País Vasco</h2>
+  </div>
+  <div class="sedes-grid">
+    <div class="sede-card"><h3>Vitoria-Gasteiz</h3><p>Sede central. Almacén principal con stock completo de todas las gamas.</p></div>
+    <div class="sede-card"><h3>Zamudio</h3><p>Sede en el Parque Tecnológico de Zamudio. Servicio al área metropolitana de Bilbao.</p></div>
+    <div class="sede-card"><h3>Bilbao</h3><p>Atención directa en la capital vizcaína para profesionales del sector.</p></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="content-grid reverse">
+    <div class="content-img"><img src="assets/hero2.jpg" alt="Equipo Termalde"/></div>
+    <div class="content-text">
+      <span class="section-tag">Nuestros valores</span>
+      <h2>El trato humano y profesional que mereces</h2>
+      <p>En Termalde sabemos que detrás de cada pedido hay un profesional que necesita respuestas rápidas y soluciones fiables. Por eso ponemos a tu disposición un equipo técnico con amplio conocimiento del sector.</p>
+      <p>No somos solo distribuidores: somos socios de negocio que te acompañan en cada proyecto, desde la elección del material hasta la entrega en obra.</p>
+      <div class="check-list">
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>Asesoramiento técnico sin coste</span></div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>Presupuestos personalizados para cada proyecto</span></div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>Horario ampliado para profesionales: Lun–Vie 7:30–18:30</span></div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg><span>Entrega rápida con flota propia</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta-strip"><div class="container">
+  <h2>¿Quieres conocernos mejor?</h2>
+  <p>Visítanos en cualquiera de nuestras sedes o contáctanos para más información.</p>
+  <div class="cta-btns">
+    <a href="contacto.html" class="btn btn-white">Contactar</a>
+    <a href="tel:944545343" class="btn btn-outline-white">☎ 944 54 53 43</a>
+  </div>
+</div></section>
+<footer><div class="footer-bottom"><span>© 2026 Termalde Group S.L. Todos los derechos reservados.</span><span>Distribución en País Vasco</span></div></footer>
+</body>
+</html>

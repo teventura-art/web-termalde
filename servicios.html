@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Servicios y Productos — Termalde Group</title>
+  <meta name="description" content="Calefacción, fontanería, climatización, renovables, bombas, herramientas, equipamiento sanitario y tratamiento de aguas. Termalde Group, distribuidores en País Vasco."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--primary:#0c4da2;--primary-dark:#093d82;--primary-light:#e8f0fb;--accent:#e8961c;--dark:#0d1b2e;--gray-800:#1e293b;--gray-600:#475569;--gray-100:#f8fafc;--shadow:0 4px 20px rgba(0,0,0,0.08);--shadow-lg:0 10px 40px rgba(0,0,0,0.15);--radius:12px;--transition:all 0.3s ease}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Outfit',sans-serif;color:var(--gray-800);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}
+    header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+    .logo img{height:48px;object-fit:contain}
+    nav ul{display:flex;gap:4px}
+    nav a{padding:8px 14px;border-radius:8px;font-weight:500;font-size:.88rem;color:var(--gray-800);transition:var(--transition)}
+    nav a:hover,nav a.active{color:var(--primary);background:var(--primary-light)}
+    .header-phone{background:var(--primary);color:white;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.88rem;transition:var(--transition)}
+    .header-phone:hover{background:var(--primary-dark)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--gray-800);margin:5px 0}
+    .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:white;padding:20px 24px;box-shadow:var(--shadow-lg);z-index:999;flex-direction:column;gap:4px}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{padding:12px 16px;border-radius:8px;font-weight:500}
+    .mobile-nav .btn-p{background:var(--primary);color:white;border-radius:50px;margin-top:8px;text-align:center;padding:12px;font-weight:600}
+    .page-hero{padding:140px 24px 80px;background:linear-gradient(135deg,var(--dark) 0%,#1a4d8f 100%);color:white;text-align:center}
+    .page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px}
+    .page-hero p{opacity:.85;font-size:1.05rem;max-width:600px;margin:0 auto}
+    section{padding:80px 24px}
+    .container{max-width:1200px;margin:0 auto}
+    .section-tag{display:inline-block;color:var(--primary);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+    .services-block{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+    .services-block:last-child{margin-bottom:0}
+    .services-block:nth-child(even){direction:rtl}
+    .services-block:nth-child(even)>*{direction:ltr}
+    .svc-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+    .svc-img img{width:100%;height:380px;object-fit:cover}
+    .svc-text h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--gray-800);margin-bottom:16px}
+    .svc-text p{color:var(--gray-600);margin-bottom:14px;line-height:1.8}
+    .svc-list{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+    .svc-item{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--gray-600)}
+    .svc-item::before{content:'→';color:var(--primary);font-weight:700}
+    .bg-light{background:var(--gray-100)}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .cat-card{background:white;border-radius:var(--radius);padding:28px 22px;box-shadow:var(--shadow);transition:var(--transition);text-align:center}
+    .cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+    .cat-icon{width:56px;height:56px;background:var(--primary-light);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+    .cat-icon svg{width:26px;height:26px;color:var(--primary)}
+    .cat-card h3{font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:8px}
+    .cat-card p{font-size:.85rem;color:var(--gray-600)}
+    .cta-strip{background:var(--primary);color:white;text-align:center}
+    .cta-strip h2{font-size:2rem;font-weight:700;margin-bottom:16px}
+    .cta-strip p{opacity:.9;margin-bottom:32px}
+    .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;padding:14px 30px;border-radius:50px;font-weight:600;font-size:.95rem;transition:var(--transition);border:none;cursor:pointer;font-family:inherit}
+    .btn-white{background:white;color:var(--primary)}.btn-white:hover{transform:translateY(-2px)}
+    .btn-outline-white{background:transparent;color:white;border:2px solid rgba(255,255,255,.7)}.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+    footer{background:var(--dark);color:rgba(255,255,255,.8);padding:40px 24px 24px}
+    .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:.82rem;opacity:.45;flex-wrap:wrap;gap:10px}
+    @media(max-width:900px){.services-block{grid-template-columns:1fr}.services-block:nth-child(even){direction:ltr}}
+    @media(max-width:768px){nav,.header-phone{display:none}.hamburger{display:block}}
+  </style>
+</head>
+<body>
+<header><div class="header-inner">
+  <a href="inicio.html" class="logo"><img src="assets/logo.png" alt="Termalde Group"/></a>
+  <nav><ul>
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="termalde.html">Termalde</a></li>
+    <li><a href="servicios.html" class="active">Servicios</a></li>
+    <li><a href="marcas.html">Marcas</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul></nav>
+  <a href="tel:944545343" class="header-phone">☎ 944 54 53 43</a>
+  <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="inicio.html">Inicio</a><a href="termalde.html">Termalde</a>
+  <a href="servicios.html">Servicios</a><a href="marcas.html">Marcas</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="tel:944545343" class="btn-p">☎ 944 54 53 43</a>
+</div>
+
+<div class="page-hero">
+  <h1>Nuestros Productos y Servicios</h1>
+  <p>Todo el material que necesitas para tus instalaciones, con el asesoramiento técnico del equipo Termalde.</p>
+</div>
+
+<section><div class="container">
+  <div class="services-block">
+    <div class="svc-img"><img src="assets/hero.jpg" alt="Calefacción Termalde"/></div>
+    <div class="svc-text">
+      <span class="section-tag">Calefacción</span>
+      <h2>Soluciones completas de calefacción</h2>
+      <p>Distribuimos las mejores marcas en sistemas de calefacción para uso residencial, comercial e industrial. Desde calderas de condensación hasta sistemas de suelo radiante y radiadores de última generación.</p>
+      <div class="svc-list">
+        <div class="svc-item">Calderas de condensación y biomasa</div>
+        <div class="svc-item">Suelo radiante y techo radiante</div>
+        <div class="svc-item">Radiadores de aluminio y acero</div>
+        <div class="svc-item">Accesorios y componentes de calefacción</div>
+      </div>
+    </div>
+  </div>
+  <div class="services-block">
+    <div class="svc-img"><img src="assets/hero2.jpg" alt="Fontanería Termalde"/></div>
+    <div class="svc-text">
+      <span class="section-tag">Fontanería</span>
+      <h2>Material de fontanería profesional</h2>
+      <p>Todo el material para instalaciones de fontanería: tuberías, accesorios, válvulas, griferías y más. Trabajamos con los mejores fabricantes para garantizar calidad y durabilidad en cada instalación.</p>
+      <div class="svc-list">
+        <div class="svc-item">Tuberías de cobre, PVC y multicapa</div>
+        <div class="svc-item">Válvulas y accesorios de presión</div>
+        <div class="svc-item">Grifería y sanitarios</div>
+        <div class="svc-item">Sistemas de agua caliente sanitaria</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bg-light"><div class="container">
+  <div style="text-align:center;margin-bottom:50px">
+    <span class="section-tag">Más gamas</span>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--gray-800);margin-top:10px">Todas nuestras categorías de producto</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="cat-card">
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6V4M16 6V4M12 6V4"/></svg></div>
+      <h3>Climatización</h3>
+      <p>Equipos de aire acondicionado, ventilación mecánica y sistemas de control de temperatura.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+      <h3>Energías Renovables</h3>
+      <p>Solar térmica, aerotermia, geotermia y otras soluciones de energía limpia para el hogar y la empresa.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.66 4.03 3 9 3s9-1.34 9-3V5M3 11v6c0 1.66 4.03 3 9 3s9-1.34 9-3v-6"/></svg></div>
+      <h3>Bombas y Presión</h3>
+      <p>Grupos de presión, bombas de circulación, circuladores y equipos hidráulicos para todo tipo de instalación.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+      <h3>Herramientas y Fijación</h3>
+      <p>Herramientas profesionales para instaladores: prensas, cortatubos, llaves, taladros y material de fijación.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16M4 22V8l8-6 8 6v14M10 22v-4h4v4"/></svg></div>
+      <h3>Equipamiento Sanitario</h3>
+      <p>Inodoros, lavabos, platos de ducha, bañeras y griferías de primeras marcas para baños y cocinas.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Tratamiento de Aguas</h3>
+      <p>Descalcificadores, filtros, osmosis inversa y equipos de tratamiento de vapor para industria y uso doméstico.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta-strip"><div class="container">
+  <h2>¿Necesitas material para tu instalación?</h2>
+  <p>Consúltanos y te preparamos el presupuesto. Entrega rápida con flota propia.</p>
+  <div class="cta-btns">
+    <a href="contacto.html" class="btn btn-white">Solicitar presupuesto</a>
+    <a href="tel:944545343" class="btn btn-outline-white">☎ 944 54 53 43</a>
+  </div>
+</div></section>
+<footer><div class="footer-bottom"><span>© 2026 Termalde Group S.L. Todos los derechos reservados.</span><span>Distribución en País Vasco</span></div></footer>
+</body>
+</html>

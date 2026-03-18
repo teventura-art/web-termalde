@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Marcas — Termalde Group</title>
+  <meta name="description" content="Termalde Group distribuye las mejores marcas de calefacción, fontanería y climatización: Roca, Vaillant, Baxi, Daikin, Mitsubishi, Grohe y más. País Vasco."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--primary:#0c4da2;--primary-dark:#093d82;--primary-light:#e8f0fb;--accent:#e8961c;--dark:#0d1b2e;--gray-800:#1e293b;--gray-600:#475569;--gray-100:#f8fafc;--shadow:0 4px 20px rgba(0,0,0,0.08);--shadow-lg:0 10px 40px rgba(0,0,0,0.15);--radius:12px;--transition:all 0.3s ease}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Outfit',sans-serif;color:var(--gray-800);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}
+    header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+    .logo img{height:48px;object-fit:contain}
+    nav ul{display:flex;gap:4px}
+    nav a{padding:8px 14px;border-radius:8px;font-weight:500;font-size:.88rem;color:var(--gray-800);transition:var(--transition)}
+    nav a:hover,nav a.active{color:var(--primary);background:var(--primary-light)}
+    .header-phone{background:var(--primary);color:white;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.88rem;transition:var(--transition)}
+    .header-phone:hover{background:var(--primary-dark)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--gray-800);margin:5px 0}
+    .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:white;padding:20px 24px;box-shadow:var(--shadow-lg);z-index:999;flex-direction:column;gap:4px}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{padding:12px 16px;border-radius:8px;font-weight:500}
+    .mobile-nav .btn-p{background:var(--primary);color:white;border-radius:50px;margin-top:8px;text-align:center;padding:12px;font-weight:600}
+    .page-hero{padding:140px 24px 80px;background:linear-gradient(135deg,var(--dark) 0%,var(--primary) 100%);color:white;text-align:center}
+    .page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px}
+    .page-hero p{opacity:.85;font-size:1.05rem;max-width:600px;margin:0 auto}
+    section{padding:80px 24px}
+    .container{max-width:1200px;margin:0 auto}
+    .section-tag{display:inline-block;color:var(--primary);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+    .section-header{text-align:center;margin-bottom:60px}
+    .section-header h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--gray-800);margin-top:10px;margin-bottom:16px}
+    .section-header p{color:var(--gray-600);max-width:600px;margin:0 auto}
+    .brands-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+    .brand-card{background:white;border-radius:var(--radius);padding:28px 20px;box-shadow:var(--shadow);transition:var(--transition);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:130px}
+    .brand-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+    .brand-name{font-size:1.2rem;font-weight:800;color:var(--gray-800)}
+    .brand-cat{font-size:.78rem;color:var(--gray-600);text-transform:uppercase;letter-spacing:1px}
+    .bg-light{background:var(--gray-100)}
+    .category-block{margin-bottom:64px}
+    .category-block:last-child{margin-bottom:0}
+    .category-title{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+    .category-title h3{font-size:1.3rem;font-weight:700;color:var(--gray-800)}
+    .cat-badge{background:var(--primary-light);color:var(--primary);padding:4px 14px;border-radius:50px;font-size:.8rem;font-weight:600}
+    .cta-strip{background:var(--primary);color:white;text-align:center}
+    .cta-strip h2{font-size:2rem;font-weight:700;margin-bottom:16px}
+    .cta-strip p{opacity:.9;margin-bottom:32px}
+    .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;padding:14px 30px;border-radius:50px;font-weight:600;font-size:.95rem;transition:var(--transition);border:none;cursor:pointer;font-family:inherit}
+    .btn-white{background:white;color:var(--primary)}.btn-white:hover{transform:translateY(-2px)}
+    .btn-outline-white{background:transparent;color:white;border:2px solid rgba(255,255,255,.7)}.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+    footer{background:var(--dark);color:rgba(255,255,255,.8);padding:40px 24px 24px}
+    .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:.82rem;opacity:.45;flex-wrap:wrap;gap:10px}
+    @media(max-width:768px){nav,.header-phone{display:none}.hamburger{display:block}}
+  </style>
+</head>
+<body>
+<header><div class="header-inner">
+  <a href="inicio.html" class="logo"><img src="assets/logo.png" alt="Termalde Group"/></a>
+  <nav><ul>
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="termalde.html">Termalde</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="marcas.html" class="active">Marcas</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul></nav>
+  <a href="tel:944545343" class="header-phone">☎ 944 54 53 43</a>
+  <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="inicio.html">Inicio</a><a href="termalde.html">Termalde</a>
+  <a href="servicios.html">Servicios</a><a href="marcas.html">Marcas</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="tel:944545343" class="btn-p">☎ 944 54 53 43</a>
+</div>
+
+<div class="page-hero">
+  <h1>Marcas que distribuimos</h1>
+  <p>Trabajamos con los fabricantes líderes del sector para ofrecerte la mayor calidad y garantía en cada producto.</p>
+</div>
+
+<section><div class="container">
+  <div class="section-header">
+    <span class="section-tag">Nuestro catálogo</span>
+    <h2>Las mejores marcas del mercado</h2>
+    <p>Seleccionamos cuidadosamente nuestros fabricantes para garantizar la mejor relación calidad-precio y el mejor soporte técnico.</p>
+  </div>
+
+  <div class="category-block">
+    <div class="category-title"><h3>Calefacción y Calderas</h3><span class="cat-badge">Calefacción</span></div>
+    <div class="brands-grid">
+      <div class="brand-card"><div class="brand-name">Roca</div><div class="brand-cat">Calderas · Radiadores</div></div>
+      <div class="brand-card"><div class="brand-name">Vaillant</div><div class="brand-cat">Calderas · ACS</div></div>
+      <div class="brand-card"><div class="brand-name">Baxi</div><div class="brand-cat">Calderas · Calentadores</div></div>
+      <div class="brand-card"><div class="brand-name">Junkers</div><div class="brand-cat">Calderas · Termos</div></div>
+      <div class="brand-card"><div class="brand-name">Ferroli</div><div class="brand-cat">Calderas · Bombas</div></div>
+      <div class="brand-card"><div class="brand-name">Viessmann</div><div class="brand-cat">Calderas · Renovables</div></div>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-title"><h3>Climatización</h3><span class="cat-badge">Climatización</span></div>
+    <div class="brands-grid">
+      <div class="brand-card"><div class="brand-name">Daikin</div><div class="brand-cat">Aire acondicionado</div></div>
+      <div class="brand-card"><div class="brand-name">Mitsubishi</div><div class="brand-cat">Climatización VRF</div></div>
+      <div class="brand-card"><div class="brand-name">Panasonic</div><div class="brand-cat">Splits · Aerotermia</div></div>
+      <div class="brand-card"><div class="brand-name">Samsung</div><div class="brand-cat">Aire acondicionado</div></div>
+      <div class="brand-card"><div class="brand-name">Fujitsu</div><div class="brand-cat">Climatización</div></div>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-title"><h3>Fontanería y Sanitarios</h3><span class="cat-badge">Fontanería</span></div>
+    <div class="brands-grid">
+      <div class="brand-card"><div class="brand-name">Grohe</div><div class="brand-cat">Grifería · Sanitarios</div></div>
+      <div class="brand-card"><div class="brand-name">Hansgrohe</div><div class="brand-cat">Duchas · Griferías</div></div>
+      <div class="brand-card"><div class="brand-name">Geberit</div><div class="brand-cat">Sistemas empotrados</div></div>
+      <div class="brand-card"><div class="brand-name">Roca</div><div class="brand-cat">Sanitarios · Griferías</div></div>
+      <div class="brand-card"><div class="brand-name">Orkli</div><div class="brand-cat">Válvulas · Accesorios</div></div>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-title"><h3>Renovables y Energía</h3><span class="cat-badge">Renovables</span></div>
+    <div class="brands-grid">
+      <div class="brand-card"><div class="brand-name">Saunier</div><div class="brand-cat">Solar · Biomasa</div></div>
+      <div class="brand-card"><div class="brand-name">Wolf</div><div class="brand-cat">Solar térmica</div></div>
+      <div class="brand-card"><div class="brand-name">Immergas</div><div class="brand-cat">Aerotermia</div></div>
+      <div class="brand-card"><div class="brand-name">Windhager</div><div class="brand-cat">Biomasa · Pellets</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta-strip"><div class="container">
+  <h2>¿Buscas una marca específica?</h2>
+  <p>Consúltanos. Si no la tenemos en stock, la conseguimos para ti.</p>
+  <div class="cta-btns">
+    <a href="contacto.html" class="btn btn-white">Consultar disponibilidad</a>
+    <a href="tel:944545343" class="btn btn-outline-white">☎ 944 54 53 43</a>
+  </div>
+</div></section>
+<footer><div class="footer-bottom"><span>© 2026 Termalde Group S.L. Todos los derechos reservados.</span><span>Distribución en País Vasco</span></div></footer>
+</body>
+</html>

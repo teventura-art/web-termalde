@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contacto — Termalde Group</title>
+  <meta name="description" content="Contacta con Termalde Group. 5 sedes en País Vasco. Teléfono: 944 54 53 43. Email: ofertas@termalde.com. Horario: Lun–Vie 7:30–18:30."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--primary:#0c4da2;--primary-dark:#093d82;--primary-light:#e8f0fb;--accent:#e8961c;--dark:#0d1b2e;--gray-800:#1e293b;--gray-600:#475569;--gray-100:#f8fafc;--shadow:0 4px 20px rgba(0,0,0,0.08);--shadow-lg:0 10px 40px rgba(0,0,0,0.15);--radius:12px;--transition:all 0.3s ease}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Outfit',sans-serif;color:var(--gray-800);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}
+    header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+    .logo img{height:48px;object-fit:contain}
+    nav ul{display:flex;gap:4px}
+    nav a{padding:8px 14px;border-radius:8px;font-weight:500;font-size:.88rem;color:var(--gray-800);transition:var(--transition)}
+    nav a:hover,nav a.active{color:var(--primary);background:var(--primary-light)}
+    .header-phone{background:var(--primary);color:white;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.88rem;transition:var(--transition)}
+    .header-phone:hover{background:var(--primary-dark)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--gray-800);margin:5px 0}
+    .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:white;padding:20px 24px;box-shadow:var(--shadow-lg);z-index:999;flex-direction:column;gap:4px}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{padding:12px 16px;border-radius:8px;font-weight:500}
+    .mobile-nav .btn-p{background:var(--primary);color:white;border-radius:50px;margin-top:8px;text-align:center;padding:12px;font-weight:600}
+    .page-hero{padding:140px 24px 80px;background:linear-gradient(135deg,var(--dark) 0%,var(--primary-dark) 100%);color:white;text-align:center}
+    .page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px}
+    .page-hero p{opacity:.85;font-size:1.05rem;max-width:600px;margin:0 auto}
+    section{padding:80px 24px}
+    .container{max-width:1200px;margin:0 auto}
+    .section-tag{display:inline-block;color:var(--primary);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    .contact-info h2{font-size:clamp(1.6rem,3vw,2rem);font-weight:700;color:var(--gray-800);margin-bottom:24px}
+    .info-card{background:white;border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;gap:16px;align-items:flex-start}
+    .info-icon{width:44px;height:44px;background:var(--primary-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .info-icon svg{width:20px;height:20px;color:var(--primary)}
+    .info-text h4{font-size:.9rem;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+    .info-text p,.info-text a{font-size:.9rem;color:var(--gray-600)}
+    .info-text a:hover{color:var(--primary)}
+    .contact-form{background:white;border-radius:20px;padding:36px;box-shadow:var(--shadow-lg)}
+    .contact-form h2{font-size:1.4rem;font-weight:700;color:var(--gray-800);margin-bottom:24px}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;font-size:.88rem;font-weight:600;color:var(--gray-800);margin-bottom:6px}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:.95rem;color:var(--gray-800);transition:var(--transition);outline:none;background:#fafcff}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(12,77,162,.1)}
+    .form-group textarea{resize:vertical;min-height:130px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .btn-submit{width:100%;padding:15px;background:var(--primary);color:white;border:none;border-radius:50px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:var(--transition)}
+    .btn-submit:hover{background:var(--primary-dark);transform:translateY(-2px)}
+    .sedes-section{background:var(--gray-100)}
+    .sedes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+    .sede-card{background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:var(--transition)}
+    .sede-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .sede-card h3{font-size:1.1rem;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+    .sede-badge{display:inline-block;background:var(--primary-light);color:var(--primary);padding:2px 10px;border-radius:50px;font-size:.75rem;font-weight:600;margin-bottom:14px}
+    .sede-info{display:flex;flex-direction:column;gap:8px}
+    .sede-line{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--gray-600)}
+    .sede-line svg{width:15px;height:15px;flex-shrink:0;margin-top:3px;color:var(--primary)}
+    .map-section{padding:0}
+    .map-section iframe{display:block;width:100%;height:420px;border:0;filter:grayscale(20%)}
+    footer{background:var(--dark);color:rgba(255,255,255,.8);padding:40px 24px 24px}
+    .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:.82rem;opacity:.45;flex-wrap:wrap;gap:10px}
+    @media(max-width:900px){.contact-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+    @media(max-width:768px){nav,.header-phone{display:none}.hamburger{display:block}}
+  </style>
+</head>
+<body>
+<header><div class="header-inner">
+  <a href="inicio.html" class="logo"><img src="assets/logo.png" alt="Termalde Group"/></a>
+  <nav><ul>
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="termalde.html">Termalde</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="marcas.html">Marcas</a></li>
+    <li><a href="contacto.html" class="active">Contacto</a></li>
+  </ul></nav>
+  <a href="tel:944545343" class="header-phone">☎ 944 54 53 43</a>
+  <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="inicio.html">Inicio</a><a href="termalde.html">Termalde</a>
+  <a href="servicios.html">Servicios</a><a href="marcas.html">Marcas</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="tel:944545343" class="btn-p">☎ 944 54 53 43</a>
+</div>
+
+<div class="page-hero">
+  <h1>Contacta con Termalde</h1>
+  <p>Estamos en 5 sedes en el País Vasco. Llámanos o escríbenos — te respondemos rápido.</p>
+</div>
+
+<section><div class="container">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-tag">Datos de contacto</span>
+      <h2>Hablemos de tu proyecto</h2>
+      <div class="info-card">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.81 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="info-text"><h4>Teléfono</h4><a href="tel:944545343">944 54 53 43</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="info-text"><h4>Correo electrónico</h4><a href="mailto:ofertas@termalde.com">ofertas@termalde.com</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+        <div class="info-text"><h4>Horario de atención</h4><p>Lunes a Viernes: 7:30 – 18:30</p></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="info-text"><h4>Sedes</h4><p>Vitoria-Gasteiz · Zamudio · Bilbao y más</p></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h2>Envíanos un mensaje</h2>
+      <form>
+        <div class="form-row">
+          <div class="form-group"><label>Nombre *</label><input type="text" placeholder="Tu nombre" required/></div>
+          <div class="form-group"><label>Empresa</label><input type="text" placeholder="Nombre de empresa"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Teléfono *</label><input type="tel" placeholder="944 000 000" required/></div>
+          <div class="form-group"><label>Email *</label><input type="email" placeholder="tu@email.com" required/></div>
+        </div>
+        <div class="form-group">
+          <label>Asunto</label>
+          <select>
+            <option>Solicitar presupuesto</option>
+            <option>Consulta técnica</option>
+            <option>Información de producto</option>
+            <option>Disponibilidad de stock</option>
+            <option>Otros</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje *</label><textarea placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea></div>
+        <button type="submit" class="btn-submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section class="sedes-section"><div class="container">
+  <div style="text-align:center;margin-bottom:48px">
+    <span class="section-tag">Nuestras sedes</span>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--gray-800);margin-top:10px">5 puntos de servicio en País Vasco</h2>
+  </div>
+  <div class="sedes-grid">
+    <div class="sede-card">
+      <h3>Vitoria-Gasteiz</h3>
+      <div class="sede-badge">Sede central</div>
+      <div class="sede-info">
+        <div class="sede-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Vitoria-Gasteiz, Álava</div>
+        <div class="sede-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.81 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>944 54 53 43</div>
+      </div>
+    </div>
+    <div class="sede-card">
+      <h3>Zamudio</h3>
+      <div class="sede-badge">Parque Tecnológico</div>
+      <div class="sede-info">
+        <div class="sede-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zamudio, Bizkaia</div>
+        <div class="sede-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.81 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>944 54 53 43</div>
+      </div>
+    </div>
+    <div class="sede-card">
+      <h3>Bilbao</h3>
+      <div class="sede-badge">Bizkaia</div>
+      <div class="sede-info">
+        <div class="sede-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bilbao, Bizkaia</div>
+        <div class="sede-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.81 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>944 54 53 43</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46495.24447568866!2d-2.7192116!3d43.2479648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4e492f79ebd83b%3A0x7e57bf7a20c72e56!2sBilbao!5e0!3m2!1ses!2ses!4v1698000000000!5m2!1ses!2ses" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<footer><div class="footer-bottom"><span>© 2026 Termalde Group S.L. Todos los derechos reservados.</span><span>Distribución en País Vasco</span></div></footer>
+</body>
+</html>
